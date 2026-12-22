@@ -62,6 +62,6 @@
 </div>
 [/@ui.bambooPanel]
 
-[@dj.simpleDialogForm triggerSelector=".delete" width=560 height=400 headerKey="artifactory.server.delete" submitCallback="reloadThePage"/]
+[@dj.simpleDialogForm triggerSelector=".delete" size="medium" headerKey="artifactory.server.delete" submitCallback="reloadThePage"/]
 
 [#--[@cp.entityPagination actionUrl='${req.contextPath}/admin/jfrogConfig.action?' paginationSupport=paginationSupport /]--]

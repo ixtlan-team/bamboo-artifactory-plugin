@@ -1,7 +1,7 @@
 [@ui.bambooSection titleKey='artifactory.task.collectBuildIssues.title']
 
     [@ww.select name='artifactory.task.collectBuildIssues.artifactoryServerId' labelKey='artifactory.task.maven.artifactoryServerUrl' list=serverConfigManager.allServerConfigs
-    listKey='id' listValue='url' emptyOption=true toggle='true' required='true'/]
+    listKey='id' listValue='url' emptyOption=true toggle='true' required=true/]
     <div id="collectBuildIssuesArtifactoryConfigDiv">
         [@ww.select labelKey='artifactory.task.overrideCredentials' name='deployer.overrideCredentialsChoice' listKey='key' listValue='value' toggle='true' list=overrideCredentialsOptions/]
         [#--  No credentials overriding  --]
@@ -9,11 +9,11 @@
         [#--  Username and password  --]
         [@ui.bambooSection dependsOn='deployer.overrideCredentialsChoice' showOn='usernamePassword']
             [@ww.textfield name='artifactory.task.collectBuildIssues.username' labelKey='artifactory.task.collectBuildIssues.header.username'/]
-            [@ww.password name='artifactory.task.collectBuildIssues.password' labelKey='artifactory.task.collectBuildIssues.header.password' showPassword='true'/]
+            [@ww.password name='artifactory.task.collectBuildIssues.password' labelKey='artifactory.task.collectBuildIssues.header.password' showPassword=true/]
         [/@ui.bambooSection]
         [#--  Use shared credentials  --]
         [@ui.bambooSection dependsOn='deployer.overrideCredentialsChoice' showOn='sharedCredentials']
-            [@ww.select name='deployer.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=credentialsAccessor.allCredentials
+            [@ww.select name='deployer.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=sharedCredentialsList
             listKey='name' listValue='name' toggle='true'/]
         [/@ui.bambooSection]
 

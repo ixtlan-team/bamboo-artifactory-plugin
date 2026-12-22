@@ -1,5 +1,6 @@
 package org.jfrog.bamboo.release.action;
 
+import org.apache.struts2.interceptor.parameter.StrutsParameter;
 import com.atlassian.bamboo.build.ViewBuildResults;
 import com.atlassian.bamboo.builder.BuildState;
 import com.atlassian.bamboo.plan.PlanIdentifier;
@@ -22,7 +23,7 @@ import com.google.common.base.Predicate;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
-import com.opensymphony.xwork2.ActionContext;
+import org.apache.struts2.ActionContext;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -293,6 +294,7 @@ public class ReleasePromotionAction extends ViewBuildResults {
         return moduleVersionConfiguration;
     }
 
+    @StrutsParameter
     public void setModuleVersionConfiguration(String moduleVersionConfiguration) {
         this.moduleVersionConfiguration = moduleVersionConfiguration;
     }
@@ -301,6 +303,7 @@ public class ReleasePromotionAction extends ViewBuildResults {
         return createVcsTag;
     }
 
+    @StrutsParameter
     public void setCreateVcsTag(boolean createVcsTag) {
         this.createVcsTag = createVcsTag;
     }
@@ -318,6 +321,7 @@ public class ReleasePromotionAction extends ViewBuildResults {
         return url;
     }
 
+    @StrutsParameter
     public void setTagUrl(String tagUrl) {
         this.tagUrl = tagUrl;
     }
@@ -336,6 +340,7 @@ public class ReleasePromotionAction extends ViewBuildResults {
         return tagComment;
     }
 
+    @StrutsParameter
     public void setTagComment(String tagComment) {
         this.tagComment = tagComment;
     }
@@ -344,6 +349,7 @@ public class ReleasePromotionAction extends ViewBuildResults {
         return nextDevelopmentComment != null ? nextDevelopmentComment : "";
     }
 
+    @StrutsParameter
     public void setNextDevelopmentComment(String nextDevelopmentComment) {
         this.nextDevelopmentComment = nextDevelopmentComment;
     }
@@ -375,6 +381,7 @@ public class ReleasePromotionAction extends ViewBuildResults {
         return releasePublishingRepo;
     }
 
+    @StrutsParameter
     public void setReleasePublishingRepo(String releasePublishingRepo) {
         this.releasePublishingRepo = releasePublishingRepo;
     }
@@ -395,6 +402,7 @@ public class ReleasePromotionAction extends ViewBuildResults {
         return useReleaseBranch;
     }
 
+    @StrutsParameter
     public void setUseReleaseBranch(boolean useReleaseBranch) {
         this.useReleaseBranch = useReleaseBranch;
     }
@@ -417,6 +425,7 @@ public class ReleasePromotionAction extends ViewBuildResults {
         return releaseBranch;
     }
 
+    @StrutsParameter
     public void setReleaseBranch(String releaseBranch) {
         this.releaseBranch = releaseBranch;
     }
@@ -425,6 +434,7 @@ public class ReleasePromotionAction extends ViewBuildResults {
         return stagingComment;
     }
 
+    @StrutsParameter
     public void setStagingComment(String stagingComment) {
         this.stagingComment = stagingComment;
     }
@@ -565,6 +575,7 @@ public class ReleasePromotionAction extends ViewBuildResults {
         return promotionMode;
     }
 
+    @StrutsParameter
     public void setPromotionMode(String promotionMode) {
         this.promotionMode = promotionMode;
     }
@@ -649,6 +660,7 @@ public class ReleasePromotionAction extends ViewBuildResults {
         return promotionRepo;
     }
 
+    @StrutsParameter
     public void setPromotionRepo(String promotionRepo) {
         this.promotionRepo = promotionRepo;
     }
@@ -673,6 +685,7 @@ public class ReleasePromotionAction extends ViewBuildResults {
         return comment;
     }
 
+    @StrutsParameter
     public void setComment(String comment) {
         this.comment = comment;
     }
@@ -681,6 +694,7 @@ public class ReleasePromotionAction extends ViewBuildResults {
         return useCopy;
     }
 
+    @StrutsParameter
     public void setUseCopy(boolean useCopy) {
         this.useCopy = useCopy;
     }
@@ -689,6 +703,7 @@ public class ReleasePromotionAction extends ViewBuildResults {
         return target;
     }
 
+    @StrutsParameter
     public void setTarget(String target) {
         this.target = target;
     }
@@ -697,6 +712,7 @@ public class ReleasePromotionAction extends ViewBuildResults {
         return includeDependencies;
     }
 
+    @StrutsParameter
     public void setIncludeDependencies(boolean includeDependencies) {
         this.includeDependencies = includeDependencies;
     }
@@ -705,6 +721,7 @@ public class ReleasePromotionAction extends ViewBuildResults {
         return artifactoryReleaseManagementUrl;
     }
 
+    @StrutsParameter
     public void setArtifactoryReleaseManagementUrl(String artifactoryReleaseManagementUrl) {
         this.artifactoryReleaseManagementUrl = artifactoryReleaseManagementUrl;
     }

@@ -48,7 +48,7 @@
 
             function updateLog() {
                 AJS.$.ajax({
-                    url: '${req.contextPath}/getLog.action?buildKey=${buildKey}&buildNumber=${buildNumber}',
+                    url: '${req.contextPath}/build/getLog.action?buildKey=${buildKey}&buildNumber=${buildNumber}',
                     dataType: 'html',
                     cache: false,
                     success: function (html) {

@@ -4,7 +4,7 @@
 [@ui.bambooSection titleKey='artifactory.task.xrayScan.title']
 
     [@ww.select name='artifactory.xrayScan.artifactoryServerId' labelKey='artifactory.task.maven.artifactoryServerUrl' list=serverConfigManager.allServerConfigs
-    listKey='id' listValue='url' emptyOption=true toggle='true' required='true'/]
+    listKey='id' listValue='url' emptyOption=true toggle='true' required=true/]
 
     <div id="xrayScanConfigDiv">
 
@@ -14,11 +14,11 @@
         [#--  Username and password  --]
         [@ui.bambooSection dependsOn='deployer.overrideCredentialsChoice' showOn='usernamePassword']
             [@ww.textfield name='artifactory.xrayScan.username' labelKey='artifactory.task.xrayScan.username'/]
-            [@ww.password name='artifactory.xrayScan.password' labelKey='artifactory.task.xrayScan.password' showPassword='true'/]
+            [@ww.password name='artifactory.xrayScan.password' labelKey='artifactory.task.xrayScan.password' showPassword=true/]
         [/@ui.bambooSection]
         [#--  Use shared credentials  --]
         [@ui.bambooSection dependsOn='deployer.overrideCredentialsChoice' showOn='sharedCredentials']
-            [@ww.select name='deployer.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=credentialsAccessor.allCredentials
+            [@ww.select name='deployer.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=sharedCredentialsList
             listKey='name' listValue='name' toggle='true'/]
         [/@ui.bambooSection]
 

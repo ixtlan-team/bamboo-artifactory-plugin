@@ -16,6 +16,7 @@
 
 package org.jfrog.bamboo.admin;
 
+import org.apache.struts2.interceptor.parameter.StrutsParameter;
 import com.atlassian.bamboo.ww2.BambooActionSupport;
 import com.atlassian.bamboo.ww2.aware.permissions.GlobalAdminSecurityAware;
 import org.apache.commons.lang.StringUtils;
@@ -165,6 +166,7 @@ public class ArtifactoryServerConfigAction extends BambooActionSupport implement
         return serverId;
     }
 
+    @StrutsParameter
     public void setServerId(long serverId) {
         this.serverId = serverId;
     }
@@ -173,6 +175,7 @@ public class ArtifactoryServerConfigAction extends BambooActionSupport implement
         return url;
     }
 
+    @StrutsParameter
     public void setUrl(String url) {
         this.url = url;
     }
@@ -181,6 +184,7 @@ public class ArtifactoryServerConfigAction extends BambooActionSupport implement
         return username;
     }
 
+    @StrutsParameter
     public void setUsername(String username) {
         this.username = username;
     }
@@ -189,6 +193,7 @@ public class ArtifactoryServerConfigAction extends BambooActionSupport implement
         return password;
     }
 
+    @StrutsParameter
     public void setPassword(String password) {
         this.password = password;
     }
@@ -197,6 +202,7 @@ public class ArtifactoryServerConfigAction extends BambooActionSupport implement
         return timeout;
     }
 
+    @StrutsParameter
     public void setTimeout(int timeout) {
         this.timeout = timeout;
     }
@@ -205,6 +211,7 @@ public class ArtifactoryServerConfigAction extends BambooActionSupport implement
         return isSendTest;
     }
 
+    @StrutsParameter
     public void setSendTest(String sendTest) {
         isSendTest = sendTest;
     }

@@ -34,8 +34,28 @@
         <link linkId="configureArtifactoryPlugin">/admin/jfrogConfig.action</link>
     </web-item>
 
+    <!-- Bamboo 12 only lets templates call methods on a plugin's own (non-proxy) objects
+         when they are listed here. One entry per member the .ftl files read. -->
+    <freemarkerAllowlist key="freemarkerAllowlist">
+        <method>org.jfrog.bamboo.admin.ExistingArtifactoryServerAction.getServerConfigs()</method>
+        <method>org.jfrog.bamboo.admin.ServerConfig.getId()</method>
+        <method>org.jfrog.bamboo.admin.ServerConfig.getUrl()</method>
+        <method>org.jfrog.bamboo.admin.ServerConfig.getUsername()</method>
+        <method>org.jfrog.bamboo.admin.ServerConfig.getTimeout()</method>
+        <method>org.jfrog.bamboo.admin.ServerConfigManagerImpl.getAllServerConfigs()</method>
+        <method>org.jfrog.bamboo.release.action.ReleasePromotionAction.isReleaseConfigured()</method>
+        <method>org.jfrog.bamboo.release.action.ModuleVersionHolder.getKey()</method>
+        <method>org.jfrog.bamboo.release.action.ModuleVersionHolder.getOriginalValue()</method>
+        <method>org.jfrog.bamboo.release.action.ModuleVersionHolder.isReleaseProp()</method>
+        <method>org.jfrog.bamboo.release.action.ModuleVersionHolder.getReleaseValue()</method>
+        <method>org.jfrog.bamboo.release.action.ModuleVersionHolder.getNextIntegValue()</method>
+        <method>org.jfrog.bamboo.util.PublishedBuildDetails.getBuildName()</method>
+        <method>org.jfrog.bamboo.util.PublishedBuildDetails.getBuildNumber()</method>
+        <method>org.jfrog.bamboo.util.PublishedBuildDetails.getBuildUrl()</method>
+    </freemarkerAllowlist>
+
     <xwork key="jfrogConfigAdmin" name="Artifactory Plugin">
-        <package name="configureArtifactoryPlugin" extends="admin">
+        <package name="configureArtifactoryPlugin" extends="admin" namespace="/admin">
 
             <!-- Main container -->
             <action name="jfrogConfig" class="org.jfrog.bamboo.admin.JfrogConfigAction">
@@ -263,7 +283,7 @@
 
     <!--build info-->
     <xwork key="buildInfoLinkAction" name="Artifactory Release Promotion">
-        <package name="artifactoryReleasePlugin" extends="buildView">
+        <package name="artifactoryReleasePlugin" extends="buildView" namespace="/build">
             <action name="buildInfoLinkAction" class="org.jfrog.bamboo.buildinfo.action.BuildInfoAction">
                 <!-- This line is checked for completeness (i.e. no line wrapping. it breaks the descriptor).
                 If changing anything here, remember to modify the PluginDescriptorValidityTest -->
@@ -295,7 +315,7 @@
     </web-item>
 
     <xwork key="brmpAdminActions" name="Release Management Admin Actions">
-        <package name="brmpResults" extends="buildView">
+        <package name="brmpResults" extends="buildView" namespace="/build">
             <action name="releasePromotionAction" class="org.jfrog.bamboo.release.action.ReleasePromotionAction">
                 <result name="input" type="freemarker">/templates/plugins/release/releasePromotionAction.ftl</result>
                 <result name="success" type="freemarker">/templates/plugins/release/releasePromotionAction.ftl</result>

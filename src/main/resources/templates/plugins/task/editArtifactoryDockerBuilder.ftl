@@ -20,11 +20,11 @@
         [#--  Username and password  --]
         [@ui.bambooSection dependsOn='resolver.overrideCredentialsChoice' showOn='usernamePassword']
             [@ww.textfield labelKey='artifactory.task.docker.header.resolverUsername' name='artifactory.task.docker.resolverUsername' onchange='javascript: overridingCredentialsChanged("resolution")'/]
-            [@ww.password labelKey='artifactory.task.docker.header.resolverPassword' name='artifactory.task.docker.resolverPassword' showPassword='true' onchange='javascript: overridingCredentialsChanged("resolution")'/]
+            [@ww.password labelKey='artifactory.task.docker.header.resolverPassword' name='artifactory.task.docker.resolverPassword' showPassword=true onchange='javascript: overridingCredentialsChanged("resolution")'/]
         [/@ui.bambooSection]
         [#--  Use shared credentials  --]
         [@ui.bambooSection dependsOn='resolver.overrideCredentialsChoice' showOn='sharedCredentials']
-            [@ww.select name='resolver.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=credentialsAccessor.allCredentials
+            [@ww.select name='resolver.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=sharedCredentialsList
             listKey='name' listValue='name' toggle='true'/]
         [/@ui.bambooSection]
     </div>
@@ -46,11 +46,11 @@
         [#--  Username and password  --]
         [@ui.bambooSection dependsOn='deployer.overrideCredentialsChoice' showOn='usernamePassword']
             [@ww.textfield labelKey='artifactory.task.docker.header.deployerUsername' name='artifactory.task.docker.deployerUsername' onchange='javascript: overridingCredentialsChanged("publish")'/]
-            [@ww.password labelKey='artifactory.task.docker.header.deployerPassword' name='artifactory.task.docker.deployerPassword' showPassword='true' onchange='javascript: overridingCredentialsChanged("publish")'/]
+            [@ww.password labelKey='artifactory.task.docker.header.deployerPassword' name='artifactory.task.docker.deployerPassword' showPassword=true onchange='javascript: overridingCredentialsChanged("publish")'/]
         [/@ui.bambooSection]
         [#--  Use shared credentials  --]
         [@ui.bambooSection dependsOn='deployer.overrideCredentialsChoice' showOn='sharedCredentials']
-            [@ww.select name='deployer.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=credentialsAccessor.allCredentials
+            [@ww.select name='deployer.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=sharedCredentialsList
             listKey='name' listValue='name' toggle='true'/]
         [/@ui.bambooSection]
     </div>
