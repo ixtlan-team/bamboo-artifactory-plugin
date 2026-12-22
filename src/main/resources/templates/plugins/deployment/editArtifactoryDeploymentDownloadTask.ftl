@@ -9,11 +9,11 @@
         [#--  Username and password  --]
         [@ui.bambooSection dependsOn='resolver.overrideCredentialsChoice' showOn='usernamePassword']
             [@ww.textfield name='artifactory.generic.username' labelKey='artifactory.task.maven.resolverUsername'/]
-            [@ww.password name='artifactory.generic.password' labelKey='artifactory.task.maven.resolverPassword' showPassword='true'/]
+            [@ww.password name='artifactory.generic.password' labelKey='artifactory.task.maven.resolverPassword' showPassword=true/]
         [/@ui.bambooSection]
         [#--  Use shared credentials  --]
         [@ui.bambooSection dependsOn='resolver.overrideCredentialsChoice' showOn='sharedCredentials']
-            [@ww.select name='resolver.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=credentialsAccessor.allCredentials
+            [@ww.select name='resolver.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=sharedCredentialsList
             listKey='name' listValue='name' toggle='true'/]
         [/@ui.bambooSection]
 

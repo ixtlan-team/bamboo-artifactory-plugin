@@ -2,7 +2,7 @@ package org.jfrog.bamboo.release.vcs.git;
 
 import com.atlassian.bamboo.build.logger.BuildLogger;
 import com.atlassian.bamboo.v2.build.BuildContext;
-import com.atlassian.struts.TextProvider;
+import org.apache.struts2.text.TextProvider;
 import com.jcraft.jsch.JSch;
 import com.jcraft.jsch.JSchException;
 import com.jcraft.jsch.Session;

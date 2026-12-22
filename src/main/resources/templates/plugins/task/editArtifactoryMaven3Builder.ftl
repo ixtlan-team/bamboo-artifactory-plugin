@@ -1,16 +1,16 @@
 [#--Build--]
 [@ui.bambooSection titleKey='artifactory.task.buildConfigurationsTitle' collapsible=true]
     [#assign addExecutableLink][@ui.displayAddExecutableInline executableKey='maven'/][/#assign]
-    [@ww.select cssClass="builderSelectWidget" labelKey='executable.type' name='builder.artifactoryMaven3Builder.executable' list=uiConfigBean.getExecutableLabels('maven') extraUtility=addExecutableLink required='true' /]
+    [@ww.select cssClass="builderSelectWidget" labelKey='executable.type' name='builder.artifactoryMaven3Builder.executable' list=uiConfigBean.getExecutableLabels('maven') extraUtility=addExecutableLink required=true /]
 
-    [@ww.textarea labelKey='artifactory.task.maven.goals' name='builder.artifactoryMaven3Builder.goal' rows='4' required='true' /]
-    [@ww.textarea labelKey='artifactory.task.maven.additionalMavenParams' name='builder.artifactoryMaven3Builder.additionalMavenParams' rows='2' required='false' /]
+    [@ww.textarea labelKey='artifactory.task.maven.goals' name='builder.artifactoryMaven3Builder.goal' rows='4' required=true /]
+    [@ww.textarea labelKey='artifactory.task.maven.additionalMavenParams' name='builder.artifactoryMaven3Builder.additionalMavenParams' rows='2' required=false /]
     [@ww.textfield labelKey='artifactory.task.maven.mavenOpts' name='builder.artifactoryMaven3Builder.mavenOpts' /]
 
     <div id="buildJdkSelectionDiv">
         [#assign addJdkLink][@ui.displayAddJdkInline /][/#assign]
         [@ww.select labelKey='artifactory.task.maven.buildJdk' name='builder.artifactoryMaven3Builder.buildJdk' cssClass="jdkSelectWidget"
-        list=uiConfigBean.jdkLabels required='true'
+        list=uiConfigBean.jdkLabels required=true
         extraUtility=addJdkLink /]
     </div>
     <div id="buildJdkOverridenDiv"/>
@@ -48,11 +48,11 @@
             [#--  Username and password  --]
             [@ui.bambooSection dependsOn='resolver.overrideCredentialsChoice' showOn='usernamePassword']
                 [@ww.textfield labelKey='artifactory.task.maven.resolverUsername' name='builder.artifactoryMaven3Builder.resolverUsername' onchange='javascript: overridingCredentialsChanged("resolution")' /]
-                [@ww.password labelKey='artifactory.task.maven.resolverPassword' name='builder.artifactoryMaven3Builder.resolverPassword' showPassword='true' onchange='javascript: overridingCredentialsChanged("resolution")' /]
+                [@ww.password labelKey='artifactory.task.maven.resolverPassword' name='builder.artifactoryMaven3Builder.resolverPassword' showPassword=true onchange='javascript: overridingCredentialsChanged("resolution")' /]
             [/@ui.bambooSection]
             [#--  Use shared credentials  --]
             [@ui.bambooSection dependsOn='resolver.overrideCredentialsChoice' showOn='sharedCredentials']
-                [@ww.select name='resolver.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=credentialsAccessor.allCredentials
+                [@ww.select name='resolver.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=sharedCredentialsList
                 listKey='name' listValue='name' toggle='true'/]
             [/@ui.bambooSection]
         </div>
@@ -76,11 +76,11 @@
         [#--  Username and password  --]
         [@ui.bambooSection dependsOn='deployer.overrideCredentialsChoice' showOn='usernamePassword']
             [@ww.textfield labelKey='artifactory.task.maven.deployerUsername' name='builder.artifactoryMaven3Builder.deployerUsername' onchange='javascript: overridingCredentialsChanged("deployment")'/]
-            [@ww.password labelKey='artifactory.task.maven.deployerPassword' name='builder.artifactoryMaven3Builder.deployerPassword' showPassword='true' onchange='javascript: overridingCredentialsChanged("deployment")'/]
+            [@ww.password labelKey='artifactory.task.maven.deployerPassword' name='builder.artifactoryMaven3Builder.deployerPassword' showPassword=true onchange='javascript: overridingCredentialsChanged("deployment")'/]
         [/@ui.bambooSection]
         [#--  Use shared credentials  --]
         [@ui.bambooSection dependsOn='deployer.overrideCredentialsChoice' showOn='sharedCredentials']
-            [@ww.select name='deployer.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=credentialsAccessor.allCredentials
+            [@ww.select name='deployer.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=sharedCredentialsList
             listKey='name' listValue='name' toggle='true'/]
         [/@ui.bambooSection]
 

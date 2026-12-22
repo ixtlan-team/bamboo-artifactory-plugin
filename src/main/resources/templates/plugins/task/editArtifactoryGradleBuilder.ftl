@@ -8,7 +8,7 @@
     <div id="buildJdkSelectionDiv">
         [#assign addJdkLink][@ui.displayAddJdkInline /][/#assign]
         [@ww.select labelKey='builder.common.jdk' name='builder.artifactoryGradleBuilder.buildJdk' cssClass="jdkSelectWidget"
-        list=uiConfigBean.jdkLabels required='true'
+        list=uiConfigBean.jdkLabels required=true
         extraUtility=addJdkLink /]
     </div>
     <div id="buildJdkOverridenDiv">
@@ -22,7 +22,7 @@
     [@ui.bambooSection dependsOn='builder.artifactoryGradleBuilder.useGradleWrapper' showOn=false]
         [#assign addExecutableLink][@ui.displayAddExecutableInline executableKey='gradle'/][/#assign]
         [@ww.select cssClass="builderSelectWidget" labelKey='executable.type' name='builder.artifactoryGradleBuilder.executable'
-        list=uiConfigBean.getExecutableLabels('gradle') extraUtility=addExecutableLink required='true'/]
+        list=uiConfigBean.getExecutableLabels('gradle') extraUtility=addExecutableLink required=true/]
     [/@ui.bambooSection]
 
     [@ww.textfield labelKey='builder.common.env' name='builder.artifactoryGradleBuilder.environmentVariables' /]
@@ -51,11 +51,11 @@
 [#--  Username and password  --]
     [@ui.bambooSection dependsOn='deployer.overrideCredentialsChoice' showOn='usernamePassword']
         [@ww.textfield labelKey='artifactory.task.gradle.deployerUsername' name='builder.artifactoryGradleBuilder.deployerUsername' onchange='javascript: overridingCredentialsChanged()'/]
-        [@ww.password labelKey='artifactory.task.gradle.deployerPassword' name='builder.artifactoryGradleBuilder.deployerPassword' showPassword='true' onchange='javascript: overridingCredentialsChanged()'/]
+        [@ww.password labelKey='artifactory.task.gradle.deployerPassword' name='builder.artifactoryGradleBuilder.deployerPassword' showPassword=true onchange='javascript: overridingCredentialsChanged()'/]
     [/@ui.bambooSection]
 [#--  Use shared credentials  --]
     [@ui.bambooSection dependsOn='deployer.overrideCredentialsChoice' showOn='sharedCredentials']
-        [@ww.select name='deployer.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=credentialsAccessor.allCredentials
+        [@ww.select name='deployer.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=sharedCredentialsList
         listKey='name' listValue='name' toggle='true'/]
     [/@ui.bambooSection]
 [/@ui.bambooSection]

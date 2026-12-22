@@ -1,12 +1,12 @@
 [#--Build--]
 [@ui.bambooSection titleKey='artifactory.task.buildConfigurationsTitle' collapsible=true]
-    [@ww.textfield labelKey='artifactory.task.ivy.buildFile' name='builder.artifactoryIvyBuilder.buildFile' required='true' /]
-    [@ww.textfield labelKey='artifactory.task.ivy.targets' name='builder.artifactoryIvyBuilder.target' required='true'/]
+    [@ww.textfield labelKey='artifactory.task.ivy.buildFile' name='builder.artifactoryIvyBuilder.buildFile' required=true /]
+    [@ww.textfield labelKey='artifactory.task.ivy.targets' name='builder.artifactoryIvyBuilder.target' required=true/]
 
     <div id="buildJdkSelectionDiv">
         [#assign addJdkLink][@ui.displayAddJdkInline /][/#assign]
         [@ww.select labelKey='builder.common.jdk' name='builder.artifactoryIvyBuilder.buildJdk' cssClass="jdkSelectWidget"
-        list=uiConfigBean.jdkLabels required='true'
+        list=uiConfigBean.jdkLabels required=true
         extraUtility=addJdkLink /]
     </div>
     <div id="buildJdkOverridenDiv">
@@ -14,7 +14,7 @@
 
     [#assign addExecutableLink][@ui.displayAddExecutableInline executableKey='ivy'/][/#assign]
     [@ww.select cssClass="builderSelectWidget" labelKey='executable.type' name='builder.artifactoryIvyBuilder.executable'
-    list=uiConfigBean.getExecutableLabels('ivy') extraUtility=addExecutableLink required='true' /]
+    list=uiConfigBean.getExecutableLabels('ivy') extraUtility=addExecutableLink required=true /]
     [@ww.textfield labelKey='builder.common.env' name='builder.artifactoryIvyBuilder.environmentVariables' /]
     [@ww.textfield labelKey='artifactory.task.ivy.antOpts' name='builder.artifactoryIvyBuilder.antOpts'/]
     [@ww.textfield labelKey='builder.common.sub' name='builder.artifactoryIvyBuilder.workingSubDirectory' /]
@@ -49,11 +49,11 @@
         [#--  Username and password  --]
         [@ui.bambooSection dependsOn='deployer.overrideCredentialsChoice' showOn='usernamePassword']
             [@ww.textfield labelKey='artifactory.task.maven.deployerUsername' name='builder.artifactoryIvyBuilder.deployerUsername' onchange='javascript: overridingCredentialsChanged()' /]
-            [@ww.password labelKey='artifactory.task.maven.deployerPassword' name='builder.artifactoryIvyBuilder.deployerPassword' showPassword='true' onchange='javascript: overridingCredentialsChanged()' /]
+            [@ww.password labelKey='artifactory.task.maven.deployerPassword' name='builder.artifactoryIvyBuilder.deployerPassword' showPassword=true onchange='javascript: overridingCredentialsChanged()' /]
         [/@ui.bambooSection]
         [#--  Use shared credentials  --]
         [@ui.bambooSection dependsOn='deployer.overrideCredentialsChoice' showOn='sharedCredentials']
-            [@ww.select name='deployer.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=credentialsAccessor.allCredentials
+            [@ww.select name='deployer.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=sharedCredentialsList
             listKey='name' listValue='name' toggle='true'/]
         [/@ui.bambooSection]
 

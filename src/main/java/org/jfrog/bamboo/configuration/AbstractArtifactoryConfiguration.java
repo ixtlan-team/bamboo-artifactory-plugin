@@ -13,6 +13,7 @@ import com.atlassian.plugin.spring.scanner.annotation.imports.ComponentImport;
 import com.atlassian.sal.api.message.I18nResolver;
 import com.atlassian.spring.container.ContainerManager;
 import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -208,7 +209,9 @@ public abstract class AbstractArtifactoryConfiguration extends AbstractTaskConfi
         context.put(GenericContext.USE_SPECS_CHOICE, CFG_FILE_SPECS);
         context.put("specSourceOptions", CFG_SPEC_SOURCE);
         context.put(GenericContext.SPEC_SOURCE_CHOICE, CFG_SPEC_SOURCE_JOB_CONFIGURATION);
-        context.put("credentialsAccessor", credentialsAccessor);
+        // Bamboo 12 FreeMarker allowlist forbids CredentialsManagerImpl.getAllCredentials() from templates,
+        // so the list is built here. CredentialsDataImpl.getName() is on Bamboo's allowlist.
+        context.put("sharedCredentialsList", Lists.newArrayList(credentialsAccessor.getAllCredentials()));
     }
 
     /**

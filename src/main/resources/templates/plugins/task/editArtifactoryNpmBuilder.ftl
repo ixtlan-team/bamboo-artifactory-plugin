@@ -7,7 +7,7 @@
 
 [#assign addExecutableLink][@ui.displayAddExecutableInline executableKey='npm'/][/#assign]
 [@ww.select cssClass="builderSelectWidget" labelKey='executable.type' name='artifactory.task.npm.executable'
-list=uiConfigBean.getExecutableLabels('npm') extraUtility=addExecutableLink required='true'/]
+list=uiConfigBean.getExecutableLabels('npm') extraUtility=addExecutableLink required=true/]
 [@ww.textfield labelKey='builder.common.env' name='artifactory.task.npm.environmentVariables' /]
 
 [@ui.bambooSection id="resolutionSection" dependsOn='artifactory.task.npm.command.choice' showOn='install']
@@ -26,11 +26,11 @@ list=uiConfigBean.getExecutableLabels('npm') extraUtility=addExecutableLink requ
         [#--  Username and password  --]
         [@ui.bambooSection dependsOn='resolver.overrideCredentialsChoice' showOn='usernamePassword']
             [@ww.textfield labelKey='artifactory.task.npm.header.resolverUsername' name='artifactory.task.npm.resolverUsername' onchange='javascript: overridingCredentialsChanged("resolution")'/]
-            [@ww.password labelKey='artifactory.task.npm.header.resolverPassword' name='artifactory.task.npm.resolverPassword' showPassword='true' onchange='javascript: overridingCredentialsChanged("resolution")'/]
+            [@ww.password labelKey='artifactory.task.npm.header.resolverPassword' name='artifactory.task.npm.resolverPassword' showPassword=true onchange='javascript: overridingCredentialsChanged("resolution")'/]
         [/@ui.bambooSection]
         [#--  Use shared credentials  --]
         [@ui.bambooSection dependsOn='resolver.overrideCredentialsChoice' showOn='sharedCredentials']
-            [@ww.select name='resolver.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=credentialsAccessor.allCredentials
+            [@ww.select name='resolver.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=sharedCredentialsList
             listKey='name' listValue='name' toggle='true'/]
         [/@ui.bambooSection]
     </div>
@@ -53,11 +53,11 @@ list=uiConfigBean.getExecutableLabels('npm') extraUtility=addExecutableLink requ
         [#--  Username and password  --]
         [@ui.bambooSection dependsOn='deployer.overrideCredentialsChoice' showOn='usernamePassword']
             [@ww.textfield labelKey='artifactory.task.npm.header.deployerUsername' name='artifactory.task.npm.deployerUsername' onchange='javascript: overridingCredentialsChanged("publish")'/]
-            [@ww.password labelKey='artifactory.task.npm.header.deployerPassword' name='artifactory.task.npm.deployerPassword' showPassword='true' onchange='javascript: overridingCredentialsChanged("publish")'/]
+            [@ww.password labelKey='artifactory.task.npm.header.deployerPassword' name='artifactory.task.npm.deployerPassword' showPassword=true onchange='javascript: overridingCredentialsChanged("publish")'/]
         [/@ui.bambooSection]
         [#--  Use shared credentials  --]
         [@ui.bambooSection dependsOn='deployer.overrideCredentialsChoice' showOn='sharedCredentials']
-            [@ww.select name='deployer.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=credentialsAccessor.allCredentials
+            [@ww.select name='deployer.sharedCredentials' labelKey='artifactory.task.sharedCredentials' list=sharedCredentialsList
             listKey='name' listValue='name' toggle='true'/]
         [/@ui.bambooSection]
     </div>
